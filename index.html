@@ -4,544 +4,725 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Nivalune — Embodied AI &amp; Robotics Research</title>
-  <meta name="description" content="Nivalune is an independent research group focused on embodied AI, real-time computer vision, and closed-loop visuomotor algorithm optimization." />
+  <meta
+    name="description"
+    content="Nivalune is an independent research studio engineering real-time computer vision, visuomotor control policies, and automated algorithm optimization for embodied systems."
+  />
+  <meta name="theme-color" content="#060709" />
+  <link rel="canonical" href="https://mykikyo.com/" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Nivalune" />
+  <meta property="og:title" content="Nivalune — Embodied AI &amp; Robotics Research" />
+  <meta
+    property="og:description"
+    content="Closing the loop between perception, reasoning, and physical control under real-world latency and hardware constraints."
+  />
+  <meta property="og:url" content="https://mykikyo.com/" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Nivalune — Embodied AI &amp; Robotics Research" />
+  <meta
+    name="twitter:description"
+    content="Independent robotics, embodied AI, real-time computer vision, and closed-loop visuomotor optimization research studio."
+  />
+
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --bg: #fafafa;
-      --surface: #ffffff;
-      --text: #111318;
-      --muted: #5a606e;
-      --subtle: #8b92a1;
-      --border: #e6e8ed;
-      --accent: #1d4ed8;
-      --accent-soft: #eff6ff;
-      --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
-      --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      font-family: var(--sans);
-      background-color: var(--bg);
-      color: var(--text);
-      line-height: 1.65;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    .container {
-      max-width: 920px;
-      margin: 0 auto;
-      padding: 0 24px;
-    }
-
-    /* Header */
-    header {
-      border-bottom: 1px solid var(--border);
-      background: rgba(250, 250, 250, 0.85);
-      backdrop-filter: blur(8px);
-      position: sticky;
-      top: 0;
-      z-index: 10;
-    }
-
-    .nav {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      height: 64px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      text-decoration: none;
-      color: var(--text);
-      font-weight: 600;
-      font-size: 16px;
-      letter-spacing: -0.02em;
-    }
-
-    .brand-mark {
-      width: 24px;
-      height: 24px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      border-radius: 6px;
-      background: var(--text);
-      color: #fff;
-      font-family: var(--mono);
-      font-size: 13px;
-      font-weight: 500;
-    }
-
-    .nav-links {
-      display: flex;
-      gap: 28px;
-      list-style: none;
-    }
-
-    .nav-links a {
-      text-decoration: none;
-      color: var(--muted);
-      font-size: 14px;
-      font-weight: 500;
-      transition: color 0.15s ease;
-    }
-
-    .nav-links a:hover {
-      color: var(--text);
-    }
-
-    /* Hero */
-    .hero {
-      padding: 88px 0 64px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-family: var(--mono);
-      font-size: 12px;
-      color: var(--accent);
-      background: var(--accent-soft);
-      padding: 4px 10px;
-      border-radius: 999px;
-      margin-bottom: 24px;
-      letter-spacing: 0.02em;
-    }
-
-    .eyebrow-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--accent);
-    }
-
-    h1 {
-      font-size: clamp(32px, 5vw, 46px);
-      font-weight: 600;
-      letter-spacing: -0.03em;
-      line-height: 1.15;
-      max-width: 760px;
-      margin-bottom: 22px;
-    }
-
-    .hero-desc {
-      font-size: 17px;
-      color: var(--muted);
-      max-width: 680px;
-      margin-bottom: 36px;
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 10px 18px;
-      border-radius: 8px;
-      font-size: 14px;
-      font-weight: 500;
-      text-decoration: none;
-      transition: all 0.15s ease;
-    }
-
-    .btn-primary {
-      background: var(--text);
-      color: #fff;
-    }
-
-    .btn-primary:hover {
-      background: #272b36;
-    }
-
-    .btn-secondary {
-      background: var(--surface);
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
-
-    .btn-secondary:hover {
-      border-color: #cbd0dc;
-      background: #f4f5f8;
-    }
-
-    /* Diagram card */
-    .diagram-wrap {
-      margin-top: 48px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 24px;
-    }
-
-    .diagram-caption {
-      font-family: var(--mono);
-      font-size: 11px;
-      color: var(--subtle);
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      margin-bottom: 16px;
-    }
-
-    .diagram-svg {
-      width: 100%;
-      height: auto;
-      display: block;
-    }
-
-    /* Sections */
-    section {
-      padding: 64px 0;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .section-label {
-      font-family: var(--mono);
-      font-size: 12px;
-      color: var(--subtle);
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      margin-bottom: 10px;
-    }
-
-    h2 {
-      font-size: 24px;
-      font-weight: 600;
-      letter-spacing: -0.02em;
-      margin-bottom: 16px;
-    }
-
-    .section-intro {
-      color: var(--muted);
-      max-width: 660px;
-      margin-bottom: 36px;
-      font-size: 15px;
-    }
-
-    /* Grid */
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 20px;
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 24px;
-    }
-
-    .card-index {
-      font-family: var(--mono);
-      font-size: 12px;
-      color: var(--accent);
-      margin-bottom: 12px;
-    }
-
-    .card h3 {
-      font-size: 16px;
-      font-weight: 600;
-      margin-bottom: 10px;
-      letter-spacing: -0.01em;
-    }
-
-    .card p {
-      font-size: 14px;
-      color: var(--muted);
-      line-height: 1.6;
-    }
-
-    /* Problem list */
-    .problem-list {
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    .problem-item {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 22px 24px;
-      display: grid;
-      grid-template-columns: 180px 1fr;
-      gap: 20px;
-      align-items: start;
-    }
-
-    .problem-tag {
-      font-family: var(--mono);
-      font-size: 12px;
-      color: var(--text);
-      font-weight: 500;
-      padding-top: 2px;
-    }
-
-    .problem-body h3 {
-      font-size: 15px;
-      font-weight: 600;
-      margin-bottom: 6px;
-    }
-
-    .problem-body p {
-      font-size: 14px;
-      color: var(--muted);
-    }
-
-    /* Contact */
-    .contact-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 32px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 24px;
-    }
-
-    .contact-box p {
-      color: var(--muted);
-      font-size: 15px;
-      max-width: 520px;
-    }
-
-    .email-link {
-      font-family: var(--mono);
-      font-size: 15px;
-      color: var(--text);
-      text-decoration: none;
-      padding: 10px 16px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--bg);
-      transition: border-color 0.15s ease;
-    }
-
-    .email-link:hover {
-      border-color: var(--text);
-    }
-
-    /* Footer */
-    footer {
-      padding: 36px 0;
-      font-size: 13px;
-      color: var(--subtle);
-    }
-
-    .footer-inner {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    @media (max-width: 680px) {
-      .hero {
-        padding: 56px 0 44px;
-      }
-      .problem-item {
-        grid-template-columns: 1fr;
-        gap: 8px;
-      }
-      .nav-links {
-        gap: 18px;
-      }
-    }
-  </style>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
-  <header>
-    <div class="container nav">
-      <a href="#" class="brand">
-        <span class="brand-mark">N</span>
-        <span>Nivalune</span>
-      </a>
-      <ul class="nav-links">
-        <li><a href="#focus">Research</a></li>
-        <li><a href="#challenges">Active Tracks</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div id="sr-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Sticky Architectural Masthead -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <div class="header-brand-group">
+        <a href="#hero" class="brand" aria-label="Nivalune home">
+          <img src="./assets/mark.svg" alt="" width="24" height="24" class="brand-mark" />
+          <span class="brand-wordmark">NIVALUNE</span>
+        </a>
+        <span class="status-chip" aria-label="Independent research laboratory">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>INDEPENDENT LAB</span>
+        </span>
+      </div>
+
+      <nav class="site-nav" aria-label="Primary navigation">
+        <ul class="nav-links">
+          <li><a href="#research" data-nav-link="research">Research</a></li>
+          <li><a href="#architecture" data-nav-link="architecture">Architecture</a></li>
+          <li><a href="#tracks" data-nav-link="tracks">Tracks</a></li>
+          <li><a href="#studio" data-nav-link="studio">Studio</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#contact" class="header-cta" data-nav-link="contact">
+          <span>Contact</span>
+          <svg class="icon-xs" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+            <path d="M2.5 9.5L9.5 2.5M9.5 2.5H4.25M9.5 2.5V7.75" stroke="currentColor" stroke-width="1.25" stroke-linecap="square" />
+          </svg>
+        </a>
+        <button
+          type="button"
+          class="nav-toggle"
+          id="nav-toggle"
+          aria-expanded="false"
+          aria-controls="mobile-nav"
+          aria-label="Toggle navigation menu"
+        >
+          <span class="nav-toggle-bar"></span>
+          <span class="nav-toggle-bar"></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile navigation" hidden>
+      <div class="container mobile-nav-inner">
+        <a href="#research" class="mobile-nav-link">
+          <span class="mono-idx">01</span>
+          <span>Research Pillars</span>
+        </a>
+        <a href="#architecture" class="mobile-nav-link">
+          <span class="mono-idx">02</span>
+          <span>Closed-Loop Architecture</span>
+        </a>
+        <a href="#tracks" class="mobile-nav-link">
+          <span class="mono-idx">03</span>
+          <span>Active Research Tracks</span>
+        </a>
+        <a href="#studio" class="mobile-nav-link">
+          <span class="mono-idx">04</span>
+          <span>Research Philosophy</span>
+        </a>
+        <a href="#contact" class="mobile-nav-link">
+          <span class="mono-idx">05</span>
+          <span>Correspondence · hello@mykikyo.com</span>
+        </a>
+      </div>
+    </nav>
+
+    <div class="scroll-progress" aria-hidden="true">
+      <div class="scroll-progress-bar" id="scroll-progress-bar"></div>
     </div>
   </header>
 
-  <main class="container">
-    <div class="hero">
-      <div class="eyebrow">
-        <span class="eyebrow-dot"></span>
-        Independent Robotics &amp; Embodied AI Research
-      </div>
-      <h1>Closing the loop between visual perception, reasoning, and robotic control.</h1>
-      <p class="hero-desc">
-        Nivalune is an independent engineering and research studio developing real-time computer vision,
-        visuomotor control policies, and automated algorithm optimization pipelines for embodied systems
-        operating under real-world latency and hardware constraints.
-      </p>
-      <div class="hero-actions">
-        <a href="#challenges" class="btn btn-primary">Explore Research Tracks</a>
-        <a href="mailto:hello@mykikyo.com" class="btn btn-secondary">hello@mykikyo.com</a>
-      </div>
+  <!-- Main Architectural Frame -->
+  <main id="main-content" class="page-frame">
+    <!-- Hero — Monolithic Split Optical Instrument -->
+    <section id="hero" class="hero-section" aria-labelledby="hero-heading">
+      <div class="container">
+        <div class="hero-instrument">
+          <span class="reg-mark reg-tl" aria-hidden="true"></span>
+          <span class="reg-mark reg-tr" aria-hidden="true"></span>
+          <span class="reg-mark reg-bl" aria-hidden="true"></span>
+          <span class="reg-mark reg-br" aria-hidden="true"></span>
 
-      <div class="diagram-wrap" aria-label="Closed-loop embodied control architecture">
-        <div class="diagram-caption">Architecture · Perception-to-Action Optimization Loop</div>
-        <svg class="diagram-svg" viewBox="0 0 860 140" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <rect x="4" y="28" width="176" height="76" rx="8" fill="#FAFAFA" stroke="#D8DCE6" stroke-width="1.2" />
-          <text x="20" y="54" fill="#1D4ED8" font-family="JetBrains Mono, monospace" font-size="10">01 · PERCEPTION</text>
-          <text x="20" y="75" fill="#111318" font-family="Inter, sans-serif" font-size="13" font-weight="600">Edge Vision</text>
-          <text x="20" y="92" fill="#5A606E" font-family="Inter, sans-serif" font-size="11">Detection &amp; Pose</text>
+          <!-- Left Editorial Chamber -->
+          <div class="hero-editorial">
+            <div class="hero-editorial-body">
+              <p class="eyebrow">
+                <span class="eyebrow-tick" aria-hidden="true"></span>
+                <span>NIVALUNE // EMBODIED AI &amp; ROBOTICS</span>
+              </p>
 
-          <path d="M184 66H216" stroke="#8B92A1" stroke-width="1.5" />
-          <path d="M211 61L217 66L211 71" stroke="#8B92A1" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+              <h1 id="hero-heading" class="hero-title">
+                Closing the loop between <em>perception</em>, reasoning, and physical control.
+              </h1>
 
-          <rect x="222" y="28" width="190" height="76" rx="8" fill="#FAFAFA" stroke="#D8DCE6" stroke-width="1.2" />
-          <text x="238" y="54" fill="#1D4ED8" font-family="JetBrains Mono, monospace" font-size="10">02 · REASONING</text>
-          <text x="238" y="75" fill="#111318" font-family="Inter, sans-serif" font-size="13" font-weight="600">Policy &amp; Planning</text>
-          <text x="238" y="92" fill="#5A606E" font-family="Inter, sans-serif" font-size="11">Long-Horizon Recovery</text>
+              <p class="hero-lead">
+                An independent research studio engineering real-time computer vision, visuomotor
+                control policies, and automated algorithm optimization for embodied systems
+                operating under real-world latency and hardware constraints.
+              </p>
 
-          <path d="M416 66H448" stroke="#8B92A1" stroke-width="1.5" />
-          <path d="M443 61L449 66L443 71" stroke="#8B92A1" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+              <div class="hero-actions">
+                <a href="#tracks" class="btn btn-primary">
+                  <span>Explore Research Tracks</span>
+                  <svg class="icon-sm" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.35" stroke-linecap="square" />
+                  </svg>
+                </a>
+                <button
+                  type="button"
+                  class="btn btn-secondary copy-email-btn"
+                  data-copy-email="hello@mykikyo.com"
+                  aria-label="Copy email address hello@mykikyo.com"
+                >
+                  <svg class="icon-sm icon-copy" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <rect x="5.5" y="5.5" width="7.5" height="7.5" rx="1" stroke="currentColor" stroke-width="1.25" />
+                    <path d="M10.5 5.5V3.75C10.5 3.33579 10.1642 3 9.75 3H3.75C3.33579 3 3 3.33579 3 3.75V9.75C3 10.1642 3.33579 10.5 3.75 10.5H5.5" stroke="currentColor" stroke-width="1.25" />
+                  </svg>
+                  <svg class="icon-sm icon-check" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M3.25 8.5L6.5 11.75L12.75 4.75" stroke="currentColor" stroke-width="1.45" stroke-linecap="square" />
+                  </svg>
+                  <span class="copy-btn-label" data-default-label="hello@mykikyo.com">hello@mykikyo.com</span>
+                </button>
+              </div>
+            </div>
 
-          <rect x="454" y="28" width="184" height="76" rx="8" fill="#FAFAFA" stroke="#D8DCE6" stroke-width="1.2" />
-          <text x="470" y="54" fill="#1D4ED8" font-family="JetBrains Mono, monospace" font-size="10">03 · ACTUATION</text>
-          <text x="470" y="75" fill="#111318" font-family="Inter, sans-serif" font-size="13" font-weight="600">Closed-Loop Control</text>
-          <text x="470" y="92" fill="#5A606E" font-family="Inter, sans-serif" font-size="11">Low-Latency Execution</text>
+            <dl class="hero-meta" aria-label="Studio focus summary">
+              <div class="hero-meta-cell">
+                <dt>DOMAIN</dt>
+                <dd>Embodied AI &amp; Vision</dd>
+              </div>
+              <div class="hero-meta-cell">
+                <dt>METHOD</dt>
+                <dd>Closed-Loop Optimization</dd>
+              </div>
+              <div class="hero-meta-cell">
+                <dt>SITE</dt>
+                <dd class="mono-val">mykikyo.com</dd>
+              </div>
+            </dl>
+          </div>
 
-          <path d="M642 66H674" stroke="#8B92A1" stroke-width="1.5" />
-          <path d="M669 61L675 66L669 71" stroke="#8B92A1" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+          <!-- Right Interactive Optical Viewport Chamber -->
+          <div class="hero-viewport">
+            <div class="viewport-chrome-top">
+              <div class="viewport-id">
+                <span class="viewport-code">SIM-01 // VISUOMOTOR FIELD</span>
+                <span id="hero-state-badge" class="sim-state-badge" data-state="LOCKED">
+                  <span class="state-dot" aria-hidden="true"></span>
+                  <span id="hero-state-label">LOCKED</span>
+                </span>
+              </div>
 
-          <rect x="680" y="28" width="176" height="76" rx="8" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1.2" />
-          <text x="696" y="54" fill="#1D4ED8" font-family="JetBrains Mono, monospace" font-size="10">04 · OPTIMIZATION</text>
-          <text x="696" y="75" fill="#111318" font-family="Inter, sans-serif" font-size="13" font-weight="600">Trajectory Diagnostics</text>
-          <text x="696" y="92" fill="#5A606E" font-family="Inter, sans-serif" font-size="11">Sim-to-Real Refinement</text>
+              <div class="viewport-controls">
+                <div class="mode-group" role="group" aria-label="Visualization mode">
+                  <button type="button" class="mode-btn is-active" data-hero-mode="field" aria-pressed="true">Field</button>
+                  <button type="button" class="mode-btn" data-hero-mode="trajectory" aria-pressed="false">Trajectory</button>
+                  <button type="button" class="mode-btn" data-hero-mode="kinematics" aria-pressed="false">Kinematics</button>
+                </div>
+                <button
+                  type="button"
+                  id="hero-occlusion-btn"
+                  class="perturb-btn"
+                  title="Inject temporary visual occlusion and observe trajectory recovery"
+                >
+                  <span class="perturb-dot" aria-hidden="true"></span>
+                  <span>Inject Occlusion</span>
+                </button>
+              </div>
+            </div>
 
-          <path d="M768 104V124H92V108" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="4 4" />
-          <path d="M87 112L92 106L97 112" stroke="#94A3B8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
-        </svg>
-      </div>
-    </div>
+            <div class="hero-stage-wrap">
+              <div
+                id="hero-viz-mount"
+                class="hero-viz-mount"
+                role="img"
+                aria-label="Interactive 3D visuomotor perception and kinematic trajectory simulation"
+              ></div>
+            </div>
 
-    <section id="focus">
-      <div class="section-label">Core Research Areas</div>
-      <h2>Focused on practical autonomy in unstructured environments</h2>
-      <p class="section-intro">
-        Our work sits at the intersection of automation engineering, embedded visual recognition,
-        and frontier AI reasoning—prioritizing measurable reliability and low-latency execution.
-      </p>
-
-      <div class="grid-3">
-        <div class="card">
-          <div class="card-index">01 / EMBODIED AI</div>
-          <h3>Visuomotor Control</h3>
-          <p>
-            Designing closed-loop manipulation and navigation policies that remain robust under
-            changing lighting, partial occlusion, and contact-rich physical interactions.
-          </p>
-        </div>
-        <div class="card">
-          <div class="card-index">02 / COMPUTER VISION</div>
-          <h3>Real-Time Edge Perception</h3>
-          <p>
-            Optimizing object detection, spatial pose estimation, and visual feedback pipelines to
-            meet tight latency budgets on resource-constrained embedded hardware.
-          </p>
-        </div>
-        <div class="card">
-          <div class="card-index">03 / OPTIMIZATION</div>
-          <h3>Automated Algorithm Refinement</h3>
-          <p>
-            Leveraging frontier reasoning models to diagnose failure trajectories, synthesize
-            improved control formulations, and accelerate sim-to-real iteration cycles.
-          </p>
+            <div class="viewport-chrome-bottom" aria-label="Live simulation telemetry">
+              <div class="telemetry-strip">
+                <div class="tel-item">
+                  <span class="tel-key">TGT</span>
+                  <span id="tel-target" class="tel-val">+0.00, +0.00, +0.00</span>
+                </div>
+                <div class="tel-item">
+                  <span class="tel-key">RES</span>
+                  <span id="tel-residual" class="tel-val">0.0 mm</span>
+                </div>
+                <div class="tel-item">
+                  <span class="tel-key">CONF</span>
+                  <span id="tel-conf" class="tel-val">0.98</span>
+                </div>
+                <div class="tel-item tel-item-joints">
+                  <span class="tel-key">JOINTS</span>
+                  <span id="tel-joints" class="tel-val">00° · 00° · 00°</span>
+                </div>
+              </div>
+              <span class="viewport-hint">Move pointer to guide target · Click or tap to perturb</span>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <section id="challenges">
-      <div class="section-label">Active Research Tracks</div>
-      <h2>Technical problems we are currently tackling</h2>
-      <p class="section-intro">
-        We focus on concrete bottlenecks where traditional manual tuning hits diminishing returns.
-      </p>
+    <!-- Section 01 — Core Research Pillars -->
+    <section id="research" class="band-section" aria-labelledby="research-heading">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <div class="section-header-main">
+            <p class="section-eyebrow">01 // CORE RESEARCH</p>
+            <h2 id="research-heading" class="section-title">
+              Practical autonomy under <em>physical</em> constraints.
+            </h2>
+          </div>
+          <p class="section-intro">
+            Our work sits at the intersection of automation engineering, embedded visual
+            recognition, and frontier AI reasoning—prioritizing measurable reliability and
+            low-latency execution over sanitized lab assumptions.
+          </p>
+        </div>
 
-      <div class="problem-list">
-        <div class="problem-item">
-          <div class="problem-tag">SIM-TO-REAL GAP</div>
-          <div class="problem-body">
-            <h3>Automated Failure Analysis &amp; Policy Recovery</h3>
-            <p>
-              Identifying root causes behind physical deployment regressions—such as friction
-              mismatch, sensor drift, and occlusion—and iteratively refining control policies
-              without exhaustive manual reward shaping.
+        <div class="pillars-grid" data-reveal>
+          <article class="pillar-card spotlight-surface">
+            <div class="pillar-plate">
+              <img
+                src="./assets/pillar-visuomotor.svg"
+                alt="Articulated 3-link kinematic trajectory spline and contact-force envelope schematic"
+                width="360"
+                height="150"
+              />
+            </div>
+            <div class="pillar-body">
+              <p class="pillar-index">01 / EMBODIED AI</p>
+              <h3>Visuomotor Control</h3>
+              <p>
+                Designing closed-loop manipulation and navigation policies that remain robust under
+                changing illumination, partial occlusion, and contact-rich physical dynamics.
+              </p>
+              <ul class="tag-list" aria-label="Visuomotor control topics">
+                <li>Closed-Loop Policies</li>
+                <li>Contact-Rich Control</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="pillar-card spotlight-surface">
+            <div class="pillar-plate">
+              <img
+                src="./assets/pillar-perception.svg"
+                alt="Camera frustum depth planes, spatial point cloud, and 3D bounding brackets schematic"
+                width="360"
+                height="150"
+              />
+            </div>
+            <div class="pillar-body">
+              <p class="pillar-index">02 / COMPUTER VISION</p>
+              <h3>Real-Time Edge Perception</h3>
+              <p>
+                Optimizing object detection, spatial pose estimation, and visual feedback kernels
+                to meet strict deterministic latency budgets on compact embedded compute.
+              </p>
+              <ul class="tag-list" aria-label="Edge perception topics">
+                <li>Spatial Pose</li>
+                <li>Latency-Bounded</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="pillar-card spotlight-surface">
+            <div class="pillar-plate">
+              <img
+                src="./assets/pillar-optimization.svg"
+                alt="Topographic loss-landscape contours with trajectory refinement convergence path schematic"
+                width="360"
+                height="150"
+              />
+            </div>
+            <div class="pillar-body">
+              <p class="pillar-index">03 / OPTIMIZATION</p>
+              <h3>Automated Algorithm Refinement</h3>
+              <p>
+                Integrating frontier reasoning models into trajectory diagnostics to isolate
+                physical failure modes, synthesize control updates, and compress sim-to-real
+                iteration cycles.
+              </p>
+              <ul class="tag-list" aria-label="Algorithm refinement topics">
+                <li>Failure Diagnostics</li>
+                <li>Sim-to-Real</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 02 — Interactive Closed-Loop Architecture -->
+    <section id="architecture" class="band-section" aria-labelledby="architecture-heading">
+      <div class="container">
+        <div class="section-header section-header-with-action" data-reveal>
+          <div class="section-header-main">
+            <p class="section-eyebrow">02 // SYSTEM ARCHITECTURE</p>
+            <h2 id="architecture-heading" class="section-title">
+              Perception-to-action as a <em>continuous</em> optimization loop.
+            </h2>
+          </div>
+          <div class="section-header-action">
+            <p class="section-intro-compact">
+              Inspect each stage in the closed-loop pipeline or inject an optical disturbance to
+              trace anomaly attribution and policy refinement back to perception.
             </p>
+            <button
+              type="button"
+              id="loop-disturb-btn"
+              class="btn btn-amber"
+              aria-pressed="false"
+            >
+              <span class="perturb-dot" aria-hidden="true"></span>
+              <span id="loop-disturb-label">Simulate Disturbance</span>
+            </button>
           </div>
         </div>
 
-        <div class="problem-item">
-          <div class="problem-tag">EDGE LATENCY</div>
-          <div class="problem-body">
-            <h3>Joint Vision-Control Pipeline Optimization</h3>
-            <p>
-              Co-optimizing visual recognition backbones, preprocessing kernels, and downstream
-              control loops to sustain high-frequency closed-loop updates on compact compute modules.
-            </p>
+        <div class="arch-stage" data-reveal>
+          <div class="stage-tabs" role="tablist" aria-label="Closed-loop architecture stages">
+            <button
+              type="button"
+              role="tab"
+              id="tab-perception"
+              class="stage-tab is-active"
+              data-stage="perception"
+              aria-selected="true"
+              aria-controls="inspector-panel"
+              tabindex="0"
+            >
+              <span class="stage-tab-num">01</span>
+              <span class="stage-tab-name">Perception</span>
+            </button>
+            <button
+              type="button"
+              role="tab"
+              id="tab-reasoning"
+              class="stage-tab"
+              data-stage="reasoning"
+              aria-selected="false"
+              aria-controls="inspector-panel"
+              tabindex="-1"
+            >
+              <span class="stage-tab-num">02</span>
+              <span class="stage-tab-name">Reasoning</span>
+            </button>
+            <button
+              type="button"
+              role="tab"
+              id="tab-actuation"
+              class="stage-tab"
+              data-stage="actuation"
+              aria-selected="false"
+              aria-controls="inspector-panel"
+              tabindex="-1"
+            >
+              <span class="stage-tab-num">03</span>
+              <span class="stage-tab-name">Actuation</span>
+            </button>
+            <button
+              type="button"
+              role="tab"
+              id="tab-diagnostics"
+              class="stage-tab"
+              data-stage="diagnostics"
+              aria-selected="false"
+              aria-controls="inspector-panel"
+              tabindex="-1"
+            >
+              <span class="stage-tab-num">04</span>
+              <span class="stage-tab-name">Diagnostics</span>
+            </button>
           </div>
-        </div>
 
-        <div class="problem-item">
-          <div class="problem-tag">LONG-HORIZON TASKS</div>
-          <div class="problem-body">
-            <h3>Hierarchical Planning with Physical Feedback</h3>
-            <p>
-              Bridging high-level semantic reasoning with low-level continuous control so autonomous
-              agents can detect execution errors mid-task and replan reliably.
-            </p>
+          <div class="loop-canvas-shell">
+            <div
+              id="loop-viz-mount"
+              class="loop-viz-mount"
+              role="img"
+              aria-label="Interactive closed-loop perception, reasoning, actuation, and trajectory diagnostics schematic"
+            ></div>
+          </div>
+
+          <div
+            id="inspector-panel"
+            class="inspector-drawer"
+            role="tabpanel"
+            aria-labelledby="tab-perception"
+            tabindex="0"
+          >
+            <div class="inspector-cell inspector-cell-primary">
+              <span class="inspector-label">STAGE ROLE</span>
+              <h3 id="insp-role-title" class="inspector-title">Edge Vision &amp; Spatial State</h3>
+              <p id="insp-role-desc" class="inspector-text">
+                Extracts calibrated 3D object poses, scene geometry, and visibility confidence from
+                synchronized optical streams under bounded embedded latency.
+              </p>
+            </div>
+            <div class="inspector-cell">
+              <span class="inspector-label">PRIMARY INPUTS</span>
+              <p id="insp-inputs" class="inspector-mono-text">
+                RGB-D frames, camera extrinsics, optical flow cues, proprioceptive state
+              </p>
+            </div>
+            <div class="inspector-cell">
+              <span class="inspector-label">CORE MECHANISM</span>
+              <p id="insp-mechanism" class="inspector-text">
+                Quantized edge detection backbones fused with temporal pose filtering and
+                occlusion-aware covariance tracking.
+              </p>
+            </div>
+            <div class="inspector-cell">
+              <span class="inspector-label">CONSTRAINT ADDRESSED</span>
+              <p id="insp-constraint" class="inspector-text">
+                Motion blur, illumination shifts, partial occlusion, and tight edge compute budgets.
+              </p>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="contact" style="border-bottom: none;">
-      <div class="section-label">Collaboration &amp; Inquiries</div>
-      <h2>Get in touch</h2>
-      <div class="contact-box">
-        <p>
-          Interested in research collaboration, technical exchange, or testing frontier AI models on
-          real-world robotics and computer vision benchmarks? Reach out directly via email.
-        </p>
-        <a href="mailto:hello@mykikyo.com" class="email-link">hello@mykikyo.com</a>
+    <!-- Section 03 — Active Engineering Tracks -->
+    <section id="tracks" class="band-section" aria-labelledby="tracks-heading">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <div class="section-header-main">
+            <p class="section-eyebrow">03 // ACTIVE RESEARCH TRACKS</p>
+            <h2 id="tracks-heading" class="section-title">
+              Bottlenecks where manual tuning <em>breaks down</em>.
+            </h2>
+          </div>
+          <p class="section-intro">
+            We concentrate on concrete engineering failure modes in physical deployment where
+            heuristic parameter sweeps and manual reward shaping hit steep diminishing returns.
+          </p>
+        </div>
+
+        <div class="tracks-matrix" data-reveal>
+          <div class="tracks-head" aria-hidden="true">
+            <span>TRACK / DOMAIN</span>
+            <span>TECHNICAL PROBLEM</span>
+            <span>FAILURE MODE</span>
+            <span>OPTIMIZATION APPROACH</span>
+          </div>
+
+          <article class="track-row spotlight-surface">
+            <div class="track-meta">
+              <span class="track-id">TRK-01</span>
+              <span class="track-domain">SIM-TO-REAL GAP</span>
+            </div>
+            <div class="track-problem">
+              <h3>Automated Failure Analysis &amp; Policy Recovery</h3>
+              <p>
+                Closing deployment regressions by attributing physical trajectory divergence to
+                concrete mechanical or perceptual causes instead of blind parameter search.
+              </p>
+            </div>
+            <div class="track-spec">
+              <span class="track-spec-label">FAILURE MODE</span>
+              <p>
+                Friction mismatch, sensor drift, unmodeled contact transitions, and partial
+                occlusion during real-world rollouts.
+              </p>
+            </div>
+            <div class="track-spec">
+              <span class="track-spec-label">OPTIMIZATION APPROACH</span>
+              <p>
+                Automated trajectory root-cause attribution paired with iterative policy refinement
+                without exhaustive manual reward shaping.
+              </p>
+            </div>
+          </article>
+
+          <article class="track-row spotlight-surface">
+            <div class="track-meta">
+              <span class="track-id">TRK-02</span>
+              <span class="track-domain">EDGE LATENCY</span>
+            </div>
+            <div class="track-problem">
+              <h3>Joint Vision-Control Pipeline Optimization</h3>
+              <p>
+                Treating perception inference, preprocessing, and closed-loop control scheduling as
+                a single coupled timing problem on compact compute modules.
+              </p>
+            </div>
+            <div class="track-spec">
+              <span class="track-spec-label">FAILURE MODE</span>
+              <p>
+                Frame-to-actuator latency jitter and queue stalls starving high-frequency feedback
+                loops on constrained edge hardware.
+              </p>
+            </div>
+            <div class="track-spec">
+              <span class="track-spec-label">OPTIMIZATION APPROACH</span>
+              <p>
+                Co-optimizing visual backbones, preprocessing kernels, and downstream control
+                scheduling under strict end-to-end latency budgets.
+              </p>
+            </div>
+          </article>
+
+          <article class="track-row spotlight-surface">
+            <div class="track-meta">
+              <span class="track-id">TRK-03</span>
+              <span class="track-domain">LONG-HORIZON CONTROL</span>
+            </div>
+            <div class="track-problem">
+              <h3>Hierarchical Planning with Physical Feedback</h3>
+              <p>
+                Bridging semantic task reasoning with continuous physical telemetry so embodied
+                agents recognize mid-task execution slip and adapt before unrecoverable failure.
+              </p>
+            </div>
+            <div class="track-spec">
+              <span class="track-spec-label">FAILURE MODE</span>
+              <p>
+                Compounding execution drift where open-loop high-level plans remain blind to subtle
+                low-level grasp or contact failures.
+              </p>
+            </div>
+            <div class="track-spec">
+              <span class="track-spec-label">OPTIMIZATION APPROACH</span>
+              <p>
+                Coupling semantic reasoning layers with continuous physical feedback for mid-task
+                error detection and closed-loop replanning.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 04 — Studio Profile & Research Ethos -->
+    <section id="studio" class="band-section" aria-labelledby="studio-heading">
+      <div class="container">
+        <div class="studio-spread" data-reveal>
+          <div class="studio-thesis">
+            <p class="section-eyebrow">04 // RESEARCH PHILOSOPHY</p>
+            <h2 id="studio-heading" class="sr-only">Research Philosophy and Studio Profile</h2>
+            <blockquote class="editorial-quote">
+              “Autonomy is earned at the boundary where clean abstractions meet noisy sensors,
+              latency budgets, and physical contact.”
+            </blockquote>
+            <p class="studio-stamp">NIVALUNE // INDEPENDENT RESEARCH STUDIO</p>
+          </div>
+
+          <div class="studio-content">
+            <p class="studio-bio">
+              Nivalune is an independent engineering and research studio dedicated to closing the
+              reliability gap in embodied AI. Operating without institutional sprawl, we build
+              tightly instrumented vision, control, and automated diagnostic workflows designed to
+              withstand real-world physical deployment.
+            </p>
+
+            <ol class="principles-list">
+              <li class="principle-item">
+                <div class="principle-head">
+                  <span class="principle-num">I</span>
+                  <h3>Hardware-First Realism</h3>
+                </div>
+                <p>
+                  Algorithms are evaluated against physical constraints—compute envelopes,
+                  illumination shifts, and mechanical tolerances—rather than sanitized benchmarks
+                  alone.
+                </p>
+              </li>
+              <li class="principle-item">
+                <div class="principle-head">
+                  <span class="principle-num">II</span>
+                  <h3>Tight Diagnostic Loops</h3>
+                </div>
+                <p>
+                  Treating deployment failures as structured signal for automated model-assisted
+                  analysis accelerates iteration far beyond blind parameter sweeps.
+                </p>
+              </li>
+              <li class="principle-item">
+                <div class="principle-head">
+                  <span class="principle-num">III</span>
+                  <h3>End-to-End Coherence</h3>
+                </div>
+                <p>
+                  Perception, reasoning, and control cannot be tuned in isolation; reliability
+                  emerges from co-designing the full perception-to-action loop.
+                </p>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 05 — Collaboration & Contact -->
+    <section id="contact" class="band-section contact-section" aria-labelledby="contact-heading">
+      <div class="container">
+        <div class="contact-panel" data-reveal>
+          <span class="reg-mark reg-tl" aria-hidden="true"></span>
+          <span class="reg-mark reg-tr" aria-hidden="true"></span>
+          <span class="reg-mark reg-bl" aria-hidden="true"></span>
+          <span class="reg-mark reg-br" aria-hidden="true"></span>
+
+          <div class="contact-copy">
+            <p class="section-eyebrow">05 // CORRESPONDENCE</p>
+            <h2 id="contact-heading" class="section-title">
+              Research exchange &amp; <em>technical collaboration</em>.
+            </h2>
+            <p class="contact-desc">
+              Interested in research collaboration, technical exchange, or evaluating frontier AI
+              models on real-world robotics and computer vision benchmarks? Reach out directly.
+            </p>
+          </div>
+
+          <div class="email-instrument">
+            <div class="email-instrument-head">
+              <span class="email-channel-label">DIRECT CHANNEL</span>
+              <span class="email-status">
+                <span class="status-dot" aria-hidden="true"></span>
+                <span>ACTIVE</span>
+              </span>
+            </div>
+
+            <div class="email-display">
+              <a href="mailto:hello@mykikyo.com" class="email-address">hello@mykikyo.com</a>
+            </div>
+
+            <div class="email-actions">
+              <button
+                type="button"
+                class="btn btn-secondary copy-email-btn"
+                data-copy-email="hello@mykikyo.com"
+                aria-label="Copy hello@mykikyo.com to clipboard"
+              >
+                <svg class="icon-sm icon-copy" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <rect x="5.5" y="5.5" width="7.5" height="7.5" rx="1" stroke="currentColor" stroke-width="1.25" />
+                  <path d="M10.5 5.5V3.75C10.5 3.33579 10.1642 3 9.75 3H3.75C3.33579 3 3 3.33579 3 3.75V9.75C3 10.1642 3.33579 10.5 3.75 10.5H5.5" stroke="currentColor" stroke-width="1.25" />
+                </svg>
+                <svg class="icon-sm icon-check" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M3.25 8.5L6.5 11.75L12.75 4.75" stroke="currentColor" stroke-width="1.45" stroke-linecap="square" />
+                </svg>
+                <span class="copy-btn-label" data-default-label="Copy Email">Copy Email</span>
+              </button>
+
+              <a href="mailto:hello@mykikyo.com" class="btn btn-primary">
+                <span>Send Email</span>
+                <svg class="icon-xs" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                  <path d="M2.5 9.5L9.5 2.5M9.5 2.5H4.25M9.5 2.5V7.75" stroke="currentColor" stroke-width="1.35" stroke-linecap="square" />
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   </main>
 
-  <footer>
+  <!-- Architectural Footer -->
+  <footer class="site-footer">
     <div class="container footer-inner">
-      <span>© 2026 Nivalune · Independent Robotics &amp; Embodied AI Research</span>
-      <span>mykikyo.com</span>
+      <div class="footer-brand">
+        <img src="./assets/mark.svg" alt="" width="18" height="18" class="footer-mark" />
+        <span>© 2026 Nivalune · Independent Robotics &amp; Embodied AI Research</span>
+      </div>
+
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <a href="#research">Research</a>
+        <a href="#architecture">Architecture</a>
+        <a href="#tracks">Tracks</a>
+        <a href="#studio">Studio</a>
+      </nav>
+
+      <span class="footer-domain">mykikyo.com</span>
     </div>
   </footer>
+
+  <script type="module" src="./app.js"></script>
 </body>
 </html>

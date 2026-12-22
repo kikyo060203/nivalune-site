@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 150" fill="none">
+  <defs>
+    <radialGradient id="opt-basin" cx="268" cy="74" r="78" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#63D2A2" stop-opacity="0.16"/>
+      <stop offset="0.55" stop-color="#7CC4FA" stop-opacity="0.05"/>
+      <stop offset="1" stop-color="#0B0D11" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="opt-descent" x1="74" y1="108" x2="268" y2="74" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#E6A95C"/>
+      <stop offset="0.48" stop-color="#7CC4FA"/>
+      <stop offset="1" stop-color="#63D2A2"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Converged minimum basin glow -->
+  <circle cx="268" cy="74" r="78" fill="url(#opt-basin)"/>
+
+  <!-- Background hairline coordinate lattice -->
+  <g stroke="rgba(226,234,246,0.065)" stroke-width="0.85">
+    <path d="M24 38H336M24 74H336M24 110H336"/>
+    <path d="M84 20V132M152 20V132M220 20V132M288 20V132"/>
+  </g>
+
+  <!-- Corner registration ticks -->
+  <g stroke="rgba(226,234,246,0.22)" stroke-width="0.9">
+    <path d="M12 16h6M15 13v6M342 16h6M345 13v6M12 134h6M15 131v6M342 134h6M345 131v6"/>
+  </g>
+
+  <!-- Topographic Loss Landscape Iso-Contours -->
+  <g stroke-width="0.95" fill="none">
+    <!-- Left perturbation / local drift ridge -->
+    <ellipse cx="92" cy="96" rx="54" ry="32" transform="rotate(-14 92 96)" stroke="rgba(230,169,92,0.16)"/>
+    <ellipse cx="92" cy="96" rx="34" ry="20" transform="rotate(-14 92 96)" stroke="rgba(230,169,92,0.22)" stroke-dasharray="3 3"/>
+    <ellipse cx="92" cy="96" rx="16" ry="9" transform="rotate(-14 92 96)" stroke="rgba(230,169,92,0.28)"/>
+
+    <!-- Global basin concentric warped contours around (268, 74) -->
+    <path d="M148 76C148 36 206 16 268 18C324 20 344 46 342 78C340 112 308 134 258 134C200 134 148 114 148 76Z" stroke="rgba(226,234,246,0.09)"/>
+    <path d="M174 75C174 45 218 28 268 30C310 32 328 52 326 77C324 103 298 120 262 120C216 120 174 103 174 75Z" stroke="rgba(226,234,246,0.12)"/>
+    <path d="M202 74C202 53 232 41 268 42C296 43 311 56 310 75C309 94 290 107 264 107C230 107 202 95 202 74Z" stroke="rgba(124,196,250,0.18)"/>
+    <path d="M228 74C228 61 246 53 268 54C285 55 295 63 294 74C293 86 281 94 266 94C244 94 228 86 228 74Z" stroke="rgba(124,196,250,0.26)"/>
+    <ellipse cx="268" cy="74" rx="15" ry="11" stroke="rgba(99,210,162,0.45)"/>
+  </g>
+
+  <!-- Pruned / Rejected failure rollout branch (amber dashed) -->
+  <path d="M74 106L114 114L142 126" stroke="#E6A95C" stroke-opacity="0.45" stroke-width="1.1" stroke-dasharray="3 3"/>
+  <path d="M139 123l6 6M145 123l-6 6" stroke="#E6A95C" stroke-opacity="0.65" stroke-width="1"/>
+
+  <!-- Stepped Trajectory Refinement Descent Path -->
+  <path d="M74 106L110 82L154 62L198 78L236 66L268 74" stroke="url(#opt-descent)" stroke-opacity="0.22" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M74 106L110 82L154 62L198 78L236 66L268 74" stroke="url(#opt-descent)" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+
+  <!-- Iterative Evaluation Nodes -->
+  <g>
+    <!-- Initial uncalibrated drift state (amber) -->
+    <circle cx="74" cy="106" r="6.5" stroke="#E6A95C" stroke-opacity="0.45" stroke-width="1"/>
+    <circle cx="74" cy="106" r="2.6" fill="#E6A95C"/>
+
+    <!-- Intermediate diagnostic steps -->
+    <circle cx="110" cy="82" r="2.6" fill="#0B0D11" stroke="#E6A95C" stroke-width="1.3"/>
+    <circle cx="154" cy="62" r="2.8" fill="#0B0D11" stroke="#7CC4FA" stroke-width="1.3"/>
+    <circle cx="198" cy="78" r="2.8" fill="#0B0D11" stroke="#7CC4FA" stroke-width="1.3"/>
+    <circle cx="236" cy="66" r="2.8" fill="#0B0D11" stroke="#63D2A2" stroke-width="1.3"/>
+
+    <!-- Converged minimum optical lock reticle -->
+    <path d="M268 58V64M268 84V90M252 74H258M278 74H284" stroke="#63D2A2" stroke-opacity="0.7" stroke-width="1"/>
+    <circle cx="268" cy="74" r="5.5" stroke="#63D2A2" stroke-width="1.15"/>
+    <circle cx="268" cy="74" r="2.3" fill="#63D2A2"/>
+  </g>
+
+  <!-- Minimal technical annotations -->
+  <g fill="#8792A4" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8" letter-spacing="0.06em">
+    <text x="26" y="25">LOSS LANDSCAPE</text>
+    <text x="58" y="124" fill="#E6A95C">T0</text>
+    <text x="278" y="61" fill="#63D2A2">T*</text>
+  </g>
+</svg>

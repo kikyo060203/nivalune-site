@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 150" fill="none">
+  <defs>
+    <linearGradient id="pc-frustum" x1="36" y1="75" x2="310" y2="75" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#7CC4FA" stop-opacity="0.16"/>
+      <stop offset="0.6" stop-color="#7CC4FA" stop-opacity="0.04"/>
+      <stop offset="1" stop-color="#7CC4FA" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Corner registration ticks -->
+  <g stroke="rgba(226,234,246,0.22)" stroke-width="0.9">
+    <path d="M12 16h6M15 13v6M342 16h6M345 13v6M12 134h6M15 131v6M342 134h6M345 131v6"/>
+  </g>
+
+  <!-- Optical axis & depth graduation bar -->
+  <g stroke="rgba(226,234,246,0.09)" stroke-width="0.9">
+    <path d="M36 75H332" stroke-dasharray="2 3"/>
+    <path d="M36 128H326"/>
+    <path d="M116 125v6M196 125v6M282 125v6" stroke="rgba(226,234,246,0.24)"/>
+  </g>
+
+  <!-- Frustum light cone fill -->
+  <path d="M40 75L304 20V130L40 75Z" fill="url(#pc-frustum)"/>
+
+  <!-- Camera frustum projection rays -->
+  <g stroke="rgba(226,234,246,0.14)" stroke-width="0.9">
+    <path d="M40 75L304 20"/>
+    <path d="M40 75L304 130"/>
+    <path d="M40 75L278 36" stroke-dasharray="2 4" stroke-opacity="0.65"/>
+    <path d="M40 75L278 114" stroke-dasharray="2 4" stroke-opacity="0.65"/>
+  </g>
+
+  <!-- Calibrated Depth Planes Z1, Z2, Z3 (isometric slanted slices) -->
+  <g stroke="rgba(226,234,246,0.14)" stroke-width="0.9">
+    <!-- Z1 near plane -->
+    <polygon points="106,58 124,49 124,99 106,92" fill="rgba(124,196,250,0.025)"/>
+    <!-- Z2 active focal plane -->
+    <polygon points="184,41 214,29 214,121 184,109" fill="rgba(124,196,250,0.045)" stroke="rgba(124,196,250,0.28)"/>
+    <!-- Z3 far plane -->
+    <polygon points="274,26 304,19 304,131 274,124" fill="rgba(226,234,246,0.015)" stroke-dasharray="3 3"/>
+  </g>
+
+  <!-- Camera Sensor Origin Module -->
+  <g>
+    <rect x="24" y="64" width="16" height="22" rx="2" fill="#11141B" stroke="#F3F5F8" stroke-width="1.2"/>
+    <path d="M40 69L46 66V84L40 81" fill="#171C26" stroke="#7CC4FA" stroke-width="1.1"/>
+    <circle cx="32" cy="75" r="2.2" fill="#7CC4FA"/>
+  </g>
+
+  <!-- Spatial Point-Cloud Cluster inside focal volume -->
+  <g>
+    <!-- Far / background sparse points -->
+    <g fill="#8792A4" opacity="0.55">
+      <circle cx="152" cy="64" r="1.2"/>
+      <circle cx="164" cy="84" r="1.2"/>
+      <circle cx="176" cy="54" r="1.1"/>
+      <circle cx="264" cy="52" r="1.2"/>
+      <circle cx="272" cy="96" r="1.2"/>
+      <circle cx="286" cy="74" r="1.1"/>
+      <circle cx="256" cy="108" r="1.1"/>
+      <circle cx="144" cy="89" r="1.1"/>
+    </g>
+    <!-- Foreground clustered object topology wireframe (ultra-faint) -->
+    <path d="M204 62L224 52L244 64L238 88L216 96L198 82Z" stroke="rgba(124,196,250,0.22)" stroke-width="0.8"/>
+    <path d="M224 52L222 74L244 64M222 74L216 96M222 74L198 82" stroke="rgba(124,196,250,0.18)" stroke-width="0.8"/>
+    <!-- High-confidence surface point cloud -->
+    <g fill="#F3F5F8">
+      <circle cx="204" cy="62" r="1.7"/>
+      <circle cx="214" cy="57" r="1.5"/>
+      <circle cx="224" cy="52" r="1.8"/>
+      <circle cx="234" cy="58" r="1.5"/>
+      <circle cx="244" cy="64" r="1.7"/>
+      <circle cx="241" cy="76" r="1.6"/>
+      <circle cx="238" cy="88" r="1.7"/>
+      <circle cx="227" cy="92" r="1.5"/>
+      <circle cx="216" cy="96" r="1.7"/>
+      <circle cx="207" cy="89" r="1.5"/>
+      <circle cx="198" cy="82" r="1.7"/>
+      <circle cx="201" cy="72" r="1.5"/>
+    </g>
+    <!-- Key feature keypoints in glacial ice -->
+    <g fill="#7CC4FA">
+      <circle cx="213" cy="68" r="1.9"/>
+      <circle cx="229" cy="66" r="1.9"/>
+      <circle cx="222" cy="74" r="2.2"/>
+      <circle cx="214" cy="81" r="1.7"/>
+      <circle cx="231" cy="81" r="1.8"/>
+      <circle cx="223" cy="60" r="1.6"/>
+    </g>
+  </g>
+
+  <!-- Calibrated 3D Bounding Box Corner Brackets -->
+  <g stroke="#7CC4FA" stroke-width="1.35" stroke-linecap="square">
+    <!-- Subtle back face wire -->
+    <rect x="196" y="45" width="58" height="58" stroke="rgba(124,196,250,0.16)" stroke-width="0.8" stroke-dasharray="2 3"/>
+    <!-- Front face corner L-brackets -->
+    <path d="M188 59V49H198"/>
+    <path d="M238 49H248V59"/>
+    <path d="M188 97V107H198"/>
+    <path d="M238 107H248V97"/>
+    <!-- 3D depth corner linkers -->
+    <path d="M188 49L196 45M248 49L254 45M248 107L254 103" stroke-opacity="0.48" stroke-width="0.9"/>
+  </g>
+
+  <!-- 6-DOF Pose Triad & Centroid Crosshair -->
+  <g stroke-width="1.15" stroke-linecap="round">
+    <path d="M222 74L237 74" stroke="#7CC4FA"/>
+    <path d="M222 74L222 59" stroke="#63D2A2"/>
+    <path d="M222 74L212 83" stroke="#E6A95C"/>
+    <circle cx="222" cy="74" r="4.5" stroke="rgba(124,196,250,0.45)" stroke-width="0.85"/>
+  </g>
+
+  <!-- Minimal technical depth ticks -->
+  <g fill="#8792A4" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8" letter-spacing="0.06em">
+    <text x="26" y="25">DEPTH FRUSTUM</text>
+    <text x="111" y="139">Z1</text>
+    <text x="191" y="139" fill="#7CC4FA">Z2</text>
+    <text x="277" y="139">Z3</text>
+  </g>
+</svg>
