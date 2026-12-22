@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nivalune — Embodied AI &amp; Robotics Research</title>
+  <meta name="description" content="Nivalune is an independent research group focused on embodied AI, real-time computer vision, and closed-loop visuomotor algorithm optimization." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #fafafa;
+      --surface: #ffffff;
+      --text: #111318;
+      --muted: #5a606e;
+      --subtle: #8b92a1;
+      --border: #e6e8ed;
+      --accent: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--sans);
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header */
+    header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(250, 250, 250, 0.85);
+      backdrop-filter: blur(8px);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 600;
+      font-size: 16px;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-mark {
+      width: 24px;
+      height: 24px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 6px;
+      background: var(--text);
+      color: #fff;
+      font-family: var(--mono);
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 500;
+      transition: color 0.15s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 88px 0 64px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 24px;
+      letter-spacing: 0.02em;
+    }
+
+    .eyebrow-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    h1 {
+      font-size: clamp(32px, 5vw, 46px);
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      max-width: 760px;
+      margin-bottom: 22px;
+    }
+
+    .hero-desc {
+      font-size: 17px;
+      color: var(--muted);
+      max-width: 680px;
+      margin-bottom: 36px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 500;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+
+    .btn-primary {
+      background: var(--text);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: #272b36;
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      border-color: #cbd0dc;
+      background: #f4f5f8;
+    }
+
+    /* Diagram card */
+    .diagram-wrap {
+      margin-top: 48px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+    }
+
+    .diagram-caption {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--subtle);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 16px;
+    }
+
+    .diagram-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Sections */
+    section {
+      padding: 64px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-label {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--subtle);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 10px;
+    }
+
+    h2 {
+      font-size: 24px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      margin-bottom: 16px;
+    }
+
+    .section-intro {
+      color: var(--muted);
+      max-width: 660px;
+      margin-bottom: 36px;
+      font-size: 15px;
+    }
+
+    /* Grid */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 24px;
+    }
+
+    .card-index {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+
+    .card h3 {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 10px;
+      letter-spacing: -0.01em;
+    }
+
+    .card p {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    /* Problem list */
+    .problem-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .problem-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 22px 24px;
+      display: grid;
+      grid-template-columns: 180px 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .problem-tag {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--text);
+      font-weight: 500;
+      padding-top: 2px;
+    }
+
+    .problem-body h3 {
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .problem-body p {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    /* Contact */
+    .contact-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 32px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .contact-box p {
+      color: var(--muted);
+      font-size: 15px;
+      max-width: 520px;
+    }
+
+    .email-link {
+      font-family: var(--mono);
+      font-size: 15px;
+      color: var(--text);
+      text-decoration: none;
+      padding: 10px 16px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      transition: border-color 0.15s ease;
+    }
+
+    .email-link:hover {
+      border-color: var(--text);
+    }
+
+    /* Footer */
+    footer {
+      padding: 36px 0;
+      font-size: 13px;
+      color: var(--subtle);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    @media (max-width: 680px) {
+      .hero {
+        padding: 56px 0 44px;
+      }
+      .problem-item {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+      .nav-links {
+        gap: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand">
+        <span class="brand-mark">N</span>
+        <span>Nivalune</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#focus">Research</a></li>
+        <li><a href="#challenges">Active Tracks</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="hero">
+      <div class="eyebrow">
+        <span class="eyebrow-dot"></span>
+        Independent Robotics &amp; Embodied AI Research
+      </div>
+      <h1>Closing the loop between visual perception, reasoning, and robotic control.</h1>
+      <p class="hero-desc">
+        Nivalune is an independent engineering and research studio developing real-time computer vision,
+        visuomotor control policies, and automated algorithm optimization pipelines for embodied systems
+        operating under real-world latency and hardware constraints.
+      </p>
+      <div class="hero-actions">
+        <a href="#challenges" class="btn btn-primary">Explore Research Tracks</a>
+        <a href="mailto:hello@mykikyo.com" class="btn btn-secondary">hello@mykikyo.com</a>
+      </div>
+
+      <div class="diagram-wrap" aria-label="Closed-loop embodied control architecture">
+        <div class="diagram-caption">Architecture · Perception-to-Action Optimization Loop</div>
+        <svg class="diagram-svg" viewBox="0 0 860 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="4" y="28" width="176" height="76" rx="8" fill="#FAFAFA" stroke="#D8DCE6" stroke-width="1.2" />
+          <text x="20" y="54" fill="#1D4ED8" font-family="JetBrains Mono, monospace" font-size="10">01 · PERCEPTION</text>
+          <text x="20" y="75" fill="#111318" font-family="Inter, sans-serif" font-size="13" font-weight="600">Edge Vision</text>
+          <text x="20" y="92" fill="#5A606E" font-family="Inter, sans-serif" font-size="11">Detection &amp; Pose</text>
+
+          <path d="M184 66H216" stroke="#8B92A1" stroke-width="1.5" />
+          <path d="M211 61L217 66L211 71" stroke="#8B92A1" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+
+          <rect x="222" y="28" width="190" height="76" rx="8" fill="#FAFAFA" stroke="#D8DCE6" stroke-width="1.2" />
+          <text x="238" y="54" fill="#1D4ED8" font-family="JetBrains Mono, monospace" font-size="10">02 · REASONING</text>
+          <text x="238" y="75" fill="#111318" font-family="Inter, sans-serif" font-size="13" font-weight="600">Policy &amp; Planning</text>
+          <text x="238" y="92" fill="#5A606E" font-family="Inter, sans-serif" font-size="11">Long-Horizon Recovery</text>
+
+          <path d="M416 66H448" stroke="#8B92A1" stroke-width="1.5" />
+          <path d="M443 61L449 66L443 71" stroke="#8B92A1" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+
+          <rect x="454" y="28" width="184" height="76" rx="8" fill="#FAFAFA" stroke="#D8DCE6" stroke-width="1.2" />
+          <text x="470" y="54" fill="#1D4ED8" font-family="JetBrains Mono, monospace" font-size="10">03 · ACTUATION</text>
+          <text x="470" y="75" fill="#111318" font-family="Inter, sans-serif" font-size="13" font-weight="600">Closed-Loop Control</text>
+          <text x="470" y="92" fill="#5A606E" font-family="Inter, sans-serif" font-size="11">Low-Latency Execution</text>
+
+          <path d="M642 66H674" stroke="#8B92A1" stroke-width="1.5" />
+          <path d="M669 61L675 66L669 71" stroke="#8B92A1" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+
+          <rect x="680" y="28" width="176" height="76" rx="8" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1.2" />
+          <text x="696" y="54" fill="#1D4ED8" font-family="JetBrains Mono, monospace" font-size="10">04 · OPTIMIZATION</text>
+          <text x="696" y="75" fill="#111318" font-family="Inter, sans-serif" font-size="13" font-weight="600">Trajectory Diagnostics</text>
+          <text x="696" y="92" fill="#5A606E" font-family="Inter, sans-serif" font-size="11">Sim-to-Real Refinement</text>
+
+          <path d="M768 104V124H92V108" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="4 4" />
+          <path d="M87 112L92 106L97 112" stroke="#94A3B8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </div>
+    </div>
+
+    <section id="focus">
+      <div class="section-label">Core Research Areas</div>
+      <h2>Focused on practical autonomy in unstructured environments</h2>
+      <p class="section-intro">
+        Our work sits at the intersection of automation engineering, embedded visual recognition,
+        and frontier AI reasoning—prioritizing measurable reliability and low-latency execution.
+      </p>
+
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-index">01 / EMBODIED AI</div>
+          <h3>Visuomotor Control</h3>
+          <p>
+            Designing closed-loop manipulation and navigation policies that remain robust under
+            changing lighting, partial occlusion, and contact-rich physical interactions.
+          </p>
+        </div>
+        <div class="card">
+          <div class="card-index">02 / COMPUTER VISION</div>
+          <h3>Real-Time Edge Perception</h3>
+          <p>
+            Optimizing object detection, spatial pose estimation, and visual feedback pipelines to
+            meet tight latency budgets on resource-constrained embedded hardware.
+          </p>
+        </div>
+        <div class="card">
+          <div class="card-index">03 / OPTIMIZATION</div>
+          <h3>Automated Algorithm Refinement</h3>
+          <p>
+            Leveraging frontier reasoning models to diagnose failure trajectories, synthesize
+            improved control formulations, and accelerate sim-to-real iteration cycles.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="challenges">
+      <div class="section-label">Active Research Tracks</div>
+      <h2>Technical problems we are currently tackling</h2>
+      <p class="section-intro">
+        We focus on concrete bottlenecks where traditional manual tuning hits diminishing returns.
+      </p>
+
+      <div class="problem-list">
+        <div class="problem-item">
+          <div class="problem-tag">SIM-TO-REAL GAP</div>
+          <div class="problem-body">
+            <h3>Automated Failure Analysis &amp; Policy Recovery</h3>
+            <p>
+              Identifying root causes behind physical deployment regressions—such as friction
+              mismatch, sensor drift, and occlusion—and iteratively refining control policies
+              without exhaustive manual reward shaping.
+            </p>
+          </div>
+        </div>
+
+        <div class="problem-item">
+          <div class="problem-tag">EDGE LATENCY</div>
+          <div class="problem-body">
+            <h3>Joint Vision-Control Pipeline Optimization</h3>
+            <p>
+              Co-optimizing visual recognition backbones, preprocessing kernels, and downstream
+              control loops to sustain high-frequency closed-loop updates on compact compute modules.
+            </p>
+          </div>
+        </div>
+
+        <div class="problem-item">
+          <div class="problem-tag">LONG-HORIZON TASKS</div>
+          <div class="problem-body">
+            <h3>Hierarchical Planning with Physical Feedback</h3>
+            <p>
+              Bridging high-level semantic reasoning with low-level continuous control so autonomous
+              agents can detect execution errors mid-task and replan reliably.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" style="border-bottom: none;">
+      <div class="section-label">Collaboration &amp; Inquiries</div>
+      <h2>Get in touch</h2>
+      <div class="contact-box">
+        <p>
+          Interested in research collaboration, technical exchange, or testing frontier AI models on
+          real-world robotics and computer vision benchmarks? Reach out directly via email.
+        </p>
+        <a href="mailto:hello@mykikyo.com" class="email-link">hello@mykikyo.com</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>© 2026 Nivalune · Independent Robotics &amp; Embodied AI Research</span>
+      <span>mykikyo.com</span>
+    </div>
+  </footer>
+</body>
+</html>
